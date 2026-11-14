@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension name="ezflow">
-  <file name=".github" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="FUNDING.yml" path="/.github" md5sum="a65c763ef0340e232cfe8c274f56fca0"/>
   <file name="LICENSE" md5sum="eee5f9135e5b658adce09e7e046c881f"/>
   <file name="README" md5sum="d41d8cd98f00b204e9800998ecf8427e"/>
   <file name="TODO" md5sum="df58745ee8f16e27113e8b7c98ea45f1"/>
@@ -33,7 +31,7 @@
   <file name="ezflowlatestcontent.php" path="/classes/fetches" md5sum="419cb94be0545b34d0621a76c42a51a3"/>
   <file name="ezflowlatestobjects.php" path="/classes/fetches" md5sum="eed8e12af9332bdc1223fd735b644c9d"/>
   <file name="ezflowmcfetch.php" path="/classes/fetches" md5sum="0c9ed707e78c0ef2f40a8fcb1d63eb9e"/>
-  <file name="composer.json" md5sum="12460a28cb36c522fa8861a99b4b6bd9"/>
+  <file name="composer.json" md5sum="52ccc6c3b1e936cae72553141f857321"/>
   <file name="cronjobs" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="ezflowcleanup.php" path="/cronjobs" md5sum="f2a0e677e4847b2436def7c5c1ac048c"/>
   <file name="ezflowupdate.php" path="/cronjobs" md5sum="dc40e1ce321f212026c95451768a3b5a"/>
@@ -558,6 +556,7 @@
   <file name="CHANGELOG-6.1.14-to-6.1.15" path="/doc/changelogs/6.1" md5sum="95161280396c94bb044bcbdb2f95c5d2"/>
   <file name="CHANGELOG-6.1.15-to-6.1.16" path="/doc/changelogs/6.1" md5sum="b1143439cc54adcd96fe99c3d6cbc379"/>
   <file name="CHANGELOG-6.1.16-to-6.1.17" path="/doc/changelogs/6.1" md5sum="a7aee4abaec89e70695059b9ee1d7a50"/>
+  <file name="CHANGELOG-6.1.17-to-6.1.18" path="/doc/changelogs/6.1" md5sum="e64c161eb979c8a607b5204533b9faee"/>
   <file name="deprecated" path="/doc" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="eZ Flow Pool.odt" path="/doc/deprecated" md5sum="50bdeafd8dc077d037872a5cd25b63c3"/>
   <file name="eZ Flow fetch functions.odt" path="/doc/deprecated" md5sum="1dfd0666f67a80983e4d7a2b950b3ed2"/>
@@ -570,10 +569,10 @@
   <file name="event" path="/eventtypes" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="ezpageswap" path="/eventtypes/event" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="ezpageswaptype.php" path="/eventtypes/event/ezpageswap" md5sum="c464ff479b20f5cc41a6a5a0a0f99410"/>
-  <file name="extension.xml" md5sum="a9b598491a8d3d803eb40bdbc48befa5"/>
+  <file name="extension.xml" md5sum="0b634bfac9844a468587dbb1e596360e"/>
   <file name="extras" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="flash_video_list.php" path="/extras" md5sum="fe0b41cf6038ab49c2610686efcf86e6"/>
-  <file name="ezinfo.php" md5sum="fba5d4296b3608c0b30fd6f1137c6c11"/>
+  <file name="ezinfo.php" md5sum="3377f7141a10a70e4bb71fe0d9e634f7"/>
   <file name="modules" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="ezflow" path="/modules" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="block.php" path="/modules/ezflow" md5sum="6ca5d34958870552df325a7147ccc008"/>
