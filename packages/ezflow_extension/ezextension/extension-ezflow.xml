@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension name="ezflow">
-  <file name="LICENSE" md5sum="eee5f9135e5b658adce09e7e046c881f"/>
+  <file name="LICENSE" md5sum="31edaf5306fca44abdee480a52578f64"/>
   <file name="README" md5sum="d41d8cd98f00b204e9800998ecf8427e"/>
   <file name="TODO" md5sum="df58745ee8f16e27113e8b7c98ea45f1"/>
   <file name="autoloads" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="ezfeedreader.php" path="/autoloads" md5sum="eef07e89d7e14c8950837ff3992e9de5"/>
-  <file name="ezjson.php" path="/autoloads" md5sum="2c778e52b3957f2090feff4a8816ddc2"/>
-  <file name="ezpagelink.php" path="/autoloads" md5sum="960da4ea7ff66de463b6f8763611f43f"/>
-  <file name="ezred5streamlist.php" path="/autoloads" md5sum="8886d8b552fe26225867a38d5ea9aa1b"/>
-  <file name="eztemplateautoload.php" path="/autoloads" md5sum="58aeec4655bda57477b1b8a2a9378f7b"/>
-  <file name="ezunserialize.php" path="/autoloads" md5sum="8780e62e2e9c78fc8b8dbc2d63f29fdd"/>
+  <file name="ezfeedreader.php" path="/autoloads" md5sum="1e18fb14b6bc6bc26213441706066178"/>
+  <file name="ezjson.php" path="/autoloads" md5sum="c3b2bb50baa37dea7c382e2a7f81f5a8"/>
+  <file name="ezpagelink.php" path="/autoloads" md5sum="177c2e008e7622969f6fb251b255e1b0"/>
+  <file name="ezred5streamlist.php" path="/autoloads" md5sum="4631a71c7e3afd7d6713753747a0f830"/>
+  <file name="eztemplateautoload.php" path="/autoloads" md5sum="b2096454a8d9bf799d05cd7d3c09a02f"/>
+  <file name="ezunserialize.php" path="/autoloads" md5sum="fddeab676b757d0f81aa2edcdc0f81b8"/>
   <file name="classes" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="ezflowajaxcontent.php" path="/classes" md5sum="17644e985ffbdeb9ab315e52b8672ee9"/>
-  <file name="ezflowblock.php" path="/classes" md5sum="4a297f8172bca69aa07269deadf66806"/>
-  <file name="ezflowfetchinterface.php" path="/classes" md5sum="0df92c5d87fe90d5e28bcd61573bc64e"/>
-  <file name="ezflowfetchparameters.php" path="/classes" md5sum="833f965ae5207c7cc015f194626a93e8"/>
-  <file name="ezflowoperations.php" path="/classes" md5sum="c7d863ee4e607a5bd67dcd96bfeca44b"/>
-  <file name="ezflowpool.php" path="/classes" md5sum="af97b4e6034a787a2f8d712de4ed1901"/>
-  <file name="ezflowpoolitem.php" path="/classes" md5sum="acd559fc5aa71b840134092ffe72cacb"/>
+  <file name="ezflowajaxcontent.php" path="/classes" md5sum="25cac8c076867f7988f47c23d2e01d59"/>
+  <file name="ezflowblock.php" path="/classes" md5sum="de388f0302cfd5c6caf3bdf8b00f3774"/>
+  <file name="ezflowfetchinterface.php" path="/classes" md5sum="a35ae28fc45b23c1bf7af6faa42a0fc7"/>
+  <file name="ezflowfetchparameters.php" path="/classes" md5sum="c76887eb86312c5243195b8c50de0866"/>
+  <file name="ezflowoperations.php" path="/classes" md5sum="77926574c03f43b23a338a1e3190a811"/>
+  <file name="ezflowpool.php" path="/classes" md5sum="7f8bfac52cb67956c7257ab5525c30ab"/>
+  <file name="ezflowpoolitem.php" path="/classes" md5sum="8a5e8e906f5c0564e77d99c0a7ab815a"/>
   <file name="ezflowservercallfunctions.php" path="/classes" md5sum="0393342bac170e331da9fe96342cd3d6"/>
-  <file name="ezhttpcachemanager.php" path="/classes" md5sum="b372501bd94dd857822f25455e02621d"/>
-  <file name="ezhttpcachemanagerinterface.php" path="/classes" md5sum="1a4a329ee9662e246d8ffdeb9a47d20f"/>
-  <file name="ezpage.php" path="/classes" md5sum="4970cb7cfa4716a66d0a993b2e1c00be"/>
-  <file name="ezpageblock.php" path="/classes" md5sum="c5093c13fae6dfe5c25689ddf4731510"/>
-  <file name="ezpageblockitem.php" path="/classes" md5sum="9d8cd7fb5cf3d9beb937a0349e46b39d"/>
-  <file name="ezpagezone.php" path="/classes" md5sum="126b2c51dea315f7261034902f6a17e8"/>
-  <file name="ezsquidcachemanager.php" path="/classes" md5sum="9657fff35909cd795e231c5e74f08608"/>
+  <file name="ezhttpcachemanager.php" path="/classes" md5sum="8aa0efccb23a0486581f35c55086b38e"/>
+  <file name="ezhttpcachemanagerinterface.php" path="/classes" md5sum="20bcd0a978a7aa75267ed03abe2064df"/>
+  <file name="ezpage.php" path="/classes" md5sum="c504a3dd7fa12120f3cfbb7f14bae4c7"/>
+  <file name="ezpageblock.php" path="/classes" md5sum="03c76a730e828a2acb478cde03c37a7c"/>
+  <file name="ezpageblockitem.php" path="/classes" md5sum="9a7481a3034e81ec98a77b770aa06c95"/>
+  <file name="ezpagezone.php" path="/classes" md5sum="63468a7d8006e41f892b0144aa4a647a"/>
+  <file name="ezsquidcachemanager.php" path="/classes" md5sum="74e7b05abfcb27e3e1f3feaf3510297f"/>
   <file name="fetches" path="/classes" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="ezflowkeywordsfetch.php" path="/classes/fetches" md5sum="4e3332386963bf5ec16f6b776230bccf"/>
-  <file name="ezflowlatestcontent.php" path="/classes/fetches" md5sum="419cb94be0545b34d0621a76c42a51a3"/>
-  <file name="ezflowlatestobjects.php" path="/classes/fetches" md5sum="eed8e12af9332bdc1223fd735b644c9d"/>
+  <file name="ezflowkeywordsfetch.php" path="/classes/fetches" md5sum="2c0439046437eb635b84724b1d4a4d93"/>
+  <file name="ezflowlatestcontent.php" path="/classes/fetches" md5sum="af0e2c8f1221669458c206eb3aac157c"/>
+  <file name="ezflowlatestobjects.php" path="/classes/fetches" md5sum="1e8cd9486ebe1fc073bc8e25a213bd89"/>
   <file name="ezflowmcfetch.php" path="/classes/fetches" md5sum="0c9ed707e78c0ef2f40a8fcb1d63eb9e"/>
-  <file name="composer.json" md5sum="52ccc6c3b1e936cae72553141f857321"/>
+  <file name="composer.json" md5sum="38c4de8cb661007c7bf6bfb07535e089"/>
   <file name="cronjobs" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="ezflowcleanup.php" path="/cronjobs" md5sum="f2a0e677e4847b2436def7c5c1ac048c"/>
-  <file name="ezflowupdate.php" path="/cronjobs" md5sum="dc40e1ce321f212026c95451768a3b5a"/>
+  <file name="ezflowcleanup.php" path="/cronjobs" md5sum="2daf20b334c7e15be1a5924620275053"/>
+  <file name="ezflowupdate.php" path="/cronjobs" md5sum="469b3f3d4acc8471ebe0e29ffda91946"/>
   <file name="datatypes" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="ezpage" path="/datatypes" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="ezpagetype.php" path="/datatypes/ezpage" md5sum="37751e809a30f7b5f6f230ce52108a33"/>
+  <file name="ezpagetype.php" path="/datatypes/ezpage" md5sum="efcd1f0826368101c92333b76ea4dd58"/>
   <file name="design" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="admin" path="/design" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="images" path="/design/admin" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
@@ -568,26 +568,26 @@
   <file name="eventtypes" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="event" path="/eventtypes" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="ezpageswap" path="/eventtypes/event" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="ezpageswaptype.php" path="/eventtypes/event/ezpageswap" md5sum="c464ff479b20f5cc41a6a5a0a0f99410"/>
-  <file name="extension.xml" md5sum="0b634bfac9844a468587dbb1e596360e"/>
+  <file name="ezpageswaptype.php" path="/eventtypes/event/ezpageswap" md5sum="4025dd541ee83f4d17cc68843438c0d7"/>
+  <file name="extension.xml" md5sum="5e55c514b8b71a928b8444bf08a2d13a"/>
   <file name="extras" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="flash_video_list.php" path="/extras" md5sum="fe0b41cf6038ab49c2610686efcf86e6"/>
-  <file name="ezinfo.php" md5sum="3377f7141a10a70e4bb71fe0d9e634f7"/>
+  <file name="flash_video_list.php" path="/extras" md5sum="50f664f4fc758c6c2fe0785bc296b18b"/>
+  <file name="ezinfo.php" md5sum="9f728469e55edaee37be770f9ac8027b"/>
   <file name="modules" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="ezflow" path="/modules" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="block.php" path="/modules/ezflow" md5sum="6ca5d34958870552df325a7147ccc008"/>
-  <file name="function_definition.php" path="/modules/ezflow" md5sum="08dcaf888dd3da2001c71f03a2085acb"/>
-  <file name="functioncollection.php" path="/modules/ezflow" md5sum="99ef911ed5e4aec33d079c25a8206a86"/>
+  <file name="block.php" path="/modules/ezflow" md5sum="cb554512601d0fbd48cadc684d087a67"/>
+  <file name="function_definition.php" path="/modules/ezflow" md5sum="193e798cfb8fc1739c333032ce4a8d69"/>
+  <file name="functioncollection.php" path="/modules/ezflow" md5sum="0afd4d850887bfe8d152d09bf8d9f891"/>
   <file name="get.php" path="/modules/ezflow" md5sum="7937523ab480408292936aef32b17762"/>
-  <file name="module.php" path="/modules/ezflow" md5sum="d9a4606f630d3c3046cf2e595784687e"/>
-  <file name="preview.php" path="/modules/ezflow" md5sum="63cdb030635561c3a69aeeacbb06b97b"/>
+  <file name="module.php" path="/modules/ezflow" md5sum="bca78491c349ad522d271eae40395355"/>
+  <file name="preview.php" path="/modules/ezflow" md5sum="b06d410d6b3b69c25964ea024fa9287d"/>
   <file name="push.php" path="/modules/ezflow" md5sum="40d0957e3ab1bd53a33e605770229f94"/>
-  <file name="request.php" path="/modules/ezflow" md5sum="05d565303e12bf7433376de7dfd01aa3"/>
-  <file name="timeline.php" path="/modules/ezflow" md5sum="4a4dd2a7c3409c897258f32bb26a1b1a"/>
-  <file name="zone.php" path="/modules/ezflow" md5sum="a9960c6af4e21e20aeee87861f9427da"/>
+  <file name="request.php" path="/modules/ezflow" md5sum="91c5f4293018cf830af5924fc46959f7"/>
+  <file name="timeline.php" path="/modules/ezflow" md5sum="61c385b5550cb9ec31fcfc5bb8e5fed5"/>
+  <file name="zone.php" path="/modules/ezflow" md5sum="a377d248b7cf9157c96e701f05f834cf"/>
   <file name="flash" path="/modules" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
-  <file name="embed.php" path="/modules/flash" md5sum="7f2b7f93e86f1b961db9c8db82aab422"/>
-  <file name="module.php" path="/modules/flash" md5sum="d6920082af2bc023be5b20edf5a63abd"/>
+  <file name="embed.php" path="/modules/flash" md5sum="52ef8d48e92fd59fb1645b9ab024a6fb"/>
+  <file name="module.php" path="/modules/flash" md5sum="276a5656a16a7b02ddcd4cf007ad020e"/>
   <file name="settings" md5sum="d41d8cd98f00b204e9800998ecf8427e" type="dir"/>
   <file name="admininterface.ini.append.php" path="/settings" md5sum="09aaa2dea8bf13d43070d54ab0997638"/>
   <file name="block.ini" path="/settings" md5sum="1f2e96aab8a0be6ef65b16241d1cbdc7"/>
