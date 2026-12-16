@@ -3106,7 +3106,7 @@
               <section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/">
                 <paragraph>The code base began life as eZ Publish, an open source content management system first released by eZ Systems in 1999. Its fourth generation was used by newspapers, governments and universities around the world.</paragraph>
                 <paragraph>When the original vendor moved on to a new platform, the community kept the legacy line alive. 7x took over its maintenance, brought it to modern PHP, and the project was renamed Exponential to mark a fresh start under the Exponential Foundation.</paragraph>
-                <paragraph>Today Exponential runs on PHP 8.0 to 8.5, ships its own web server, and keeps the content model and templates that so many sites were built on.</paragraph>
+                <paragraph>Today Exponential runs on PHP 8.0 to 8.6, ships its own web server, and keeps the content model and templates that so many sites were built on.</paragraph>
               </section>
             </ezobject:attribute>
             <ezobject:attribute xmlns:ezremote="http://ez.no/ezobject" ezremote:id="1800" ezremote:identifier="enable_comments" name="Enable comments" type="ezboolean">
