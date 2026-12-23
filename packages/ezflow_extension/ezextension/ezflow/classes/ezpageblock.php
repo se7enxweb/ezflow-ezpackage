@@ -369,17 +369,22 @@ class eZPageBlock
     static public function fetch( $blockID, $asObject = true )
     {
         $db = eZDB::instance();
+        if ( !eZFlowPool::isValidBlockID( $blockID ) )
+            return null;
         $row = $db->arrayQuery(
             "SELECT zone_id, name, node_id, overflow_id, last_update, block_type as type, fetch_params, rotation_type, rotation_interval " .
             "FROM ezm_block WHERE id='" . $db->escapeString( $blockID ) . "'"
         );
+
+        if ( empty( $row ) )
+            return null;
 
         $xmlDocs = $db->arrayQuery(
             "SELECT oa.data_text " .
             "FROM ezcontentobject_tree t " .
             "INNER JOIN ezcontentobject o ON t.contentobject_id = o.id " .
             "INNER JOIN ezcontentobject_attribute oa ON o.id = oa.contentobject_id AND o.current_version = oa.version " .
-            "WHERE t.node_id = " . $row[0]["node_id"] . " AND data_type_string = '" . eZPageType::DATA_TYPE_STRING . "'"
+            "WHERE t.node_id = " . (int)$row[0]["node_id"] . " AND data_type_string = '" . eZPageType::DATA_TYPE_STRING . "'"
         );
 
         $pageBlock = null;

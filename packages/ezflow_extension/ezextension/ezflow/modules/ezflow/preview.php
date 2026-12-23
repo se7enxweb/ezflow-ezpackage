@@ -57,7 +57,7 @@ if (!$tmpBlocks )
 $tmpBlockIDArray = array();
 foreach ( $tmpBlocks as $tmpBlock )
 {
-    $tmpBlockIDArray[] = "'" . $tmpBlock['id'] . "'";
+    $tmpBlockIDArray[] = "'" . $db->escapeString( $tmpBlock['id'] ) . "'";
 }
 
 $db->createTempTable( 'CREATE TEMPORARY TABLE ' . $poolTMPTable .
@@ -157,6 +157,9 @@ foreach ( $correctOrder as $blockID )
         continue;
     }
 
+    // The block id is used in the SQL text below: always escaped
+    $escapedBlockID = $db->escapeString( $blockID );
+
     // Do we need to update block? No, continue to process next block
     $ttl = 0;
     if ( $ini->hasVariable( $block['block_type'], 'TTL' ) )
@@ -185,7 +188,7 @@ foreach ( $correctOrder as $blockID )
     // We need to find out if there are any items to move from the queue
     $movingFromQueue = $db->arrayQuery( "SELECT object_id
                                          FROM $poolTMPTable
-                                         WHERE block_id='$blockID'
+                                         WHERE block_id='$escapedBlockID'
                                            AND ts_visible=0
                                            AND ts_hidden=0
                                            AND ts_publication<=$time
@@ -198,7 +201,7 @@ foreach ( $correctOrder as $blockID )
         // Find out a number of items in "valid" state and the max. priority used
         $countMaxPriorityValid = $db->arrayQuery( "SELECT count(*) AS count, max(priority) AS priority
                                                    FROM $poolTMPTable
-                                                   WHERE block_id='$blockID'
+                                                   WHERE block_id='$escapedBlockID'
                                                        AND ts_visible>0
                                                        AND ts_hidden=0" );
         $countValid = $countMaxPriorityValid[0]['count'];
@@ -212,10 +215,10 @@ foreach ( $correctOrder as $blockID )
         // Move objects waiting in queue to the "valid ones"
         foreach ( $movingFromQueue as $itemToMove )
         {
-            $objectID = $itemToMove['object_id'];
+            $objectID = (int)$itemToMove['object_id'];
             $db->query( "UPDATE $poolTMPTable
                              SET ts_visible=$time, priority=$priority
-                             WHERE block_id='$blockID'
+                             WHERE block_id='$escapedBlockID'
                                AND object_id=$objectID" );
             $priority++;
         }
@@ -234,10 +237,10 @@ foreach ( $correctOrder as $blockID )
         $countToRemove = $countValid - $numberOfValidItems;
         if ( $countToRemove > 0 )
         {
-            $overflowID = $block['overflow_id'];
+            $escapedOverflowID = $db->escapeString( (string)$block['overflow_id'] );
             $items = $db->arrayQuery( "SELECT node_id, object_id, rotation_until
                                        FROM $poolTMPTable
-                                       WHERE block_id='$blockID'
+                                       WHERE block_id='$escapedBlockID'
                                          AND ts_visible>0
                                          AND ts_hidden=0
                                        ORDER BY priority ASC", array( 'limit' => $countToRemove ) );
@@ -248,7 +251,7 @@ foreach ( $correctOrder as $blockID )
                 $priority = 0;
                 foreach( $items as $item )
                 {
-                    $objectID = $item['object_id'];
+                    $objectID = (int)$item['object_id'];
                     if ( $block['rotation_type'] != ROTATION_NONE &&
                         ( $item['rotation_until'] > $time ||
                                 $item['rotation_until'] == 0 ) )
@@ -270,7 +273,7 @@ foreach ( $correctOrder as $blockID )
                                      SET ts_visible=0,
                                          ts_publication=-$time,
                                          priority=$priority
-                                     WHERE block_id='$blockID'
+                                     WHERE block_id='$escapedBlockID'
                                        AND object_id=$objectID" );
 
                     }
@@ -282,45 +285,45 @@ foreach ( $correctOrder as $blockID )
 
                 if ( $itemArray )
                 {
-                    if ( $overflowID )
+                    if ( $escapedOverflowID )
                     {
                         // Put $itemArray items into pool of different block
                         $priority = 0;
                         foreach( $items as $item )
                         {
-                            $objectID = $item['object_id'];
-                            $itemNodeID = $item['node_id'];
+                            $objectID = (int)$item['object_id'];
+                            $itemNodeID = (int)$item['node_id'];
                             // Check if the object_id is not already in the new block
                             $duplicityCheck = $db->arrayQuery( "SELECT object_id
                                                                 FROM $poolTMPTable
-                                                                WHERE block_id='$overflowID'
+                                                                WHERE block_id='$escapedOverflowID'
                                                                   AND object_id=$objectID", array( 'limit' => 1 ) );
                             if ( $duplicityCheck )
                             {
-                                eZDebug::writeNotice( "Object $objectID is already available in the block $overflowID.", 'eZ Flow Preview view' );
+                                eZDebug::writeNotice( "Object $objectID is already available in the block $escapedOverflowID.", 'eZ Flow Preview view' );
                             }
                             else
                             {
                                 $db->query( "INSERT INTO $poolTMPTable(block_id,object_id,node_id,ts_publication,priority)
-                                                 VALUES ('$overflowID',$objectID,$itemNodeID,$time,$priority)" );
+                                                 VALUES ('$escapedOverflowID',$objectID,$itemNodeID,$time,$priority)" );
                                 $priority++;
                             }
                         }
 
                         $db->query( "UPDATE $poolTMPTable
                                      SET ts_hidden=$time,
-                                         moved_to='$overflowID',
+                                         moved_to='$escapedOverflowID',
                                          priority=0
-                                     WHERE block_id='$blockID'
-                                     AND " . $db->generateSQLINStatement( $itemArray, 'object_id' ) );
+                                     WHERE block_id='$escapedBlockID'
+                                     AND " . $db->generateSQLINStatement( $itemArray, 'object_id', false, true, 'int' ) );
                     }
                     else
                     {
                         $db->query( "UPDATE $poolTMPTable
                                      SET ts_hidden=$time,
                                          priority=0
-                                     WHERE block_id='$blockID'
-                                       AND " . $db->generateSQLINStatement( $itemArray, 'object_id' ) );
+                                     WHERE block_id='$escapedBlockID'
+                                       AND " . $db->generateSQLINStatement( $itemArray, 'object_id', false, true, 'int' ) );
                     }
                 }
             }
@@ -329,7 +332,7 @@ foreach ( $correctOrder as $blockID )
         // Cleanup in archived items
         $countArchived = $db->arrayQuery( "SELECT count(*) AS count
                                            FROM $poolTMPTable
-                                           WHERE block_id='$blockID'
+                                           WHERE block_id='$escapedBlockID'
                                              AND ts_hidden>0" );
         $countArchived = $countArchived[0]['count'];
 
@@ -347,7 +350,7 @@ foreach ( $correctOrder as $blockID )
         {
             $items = $db->arrayQuery( "SELECT object_id
                                        FROM $poolTMPTable
-                                       WHERE block_id='$blockID'
+                                       WHERE block_id='$escapedBlockID'
                                          AND ts_hidden>0
                                        ORDER BY ts_hidden ASC", array( 'limit' => $countToRemove ) );
 
@@ -356,11 +359,11 @@ foreach ( $correctOrder as $blockID )
                 $itemArray = array();
                 foreach( $items as $item )
                 {
-                    $itemArray[] = $item['object_id'];
+                    $itemArray[] = (int)$item['object_id'];
                 }
                 $db->query( "DELETE FROM $poolTMPTable
-                             WHERE block_id='$blockID'
-                               AND " . $db->generateSQLINStatement( $itemArray, 'object_id' ) );
+                             WHERE block_id='$escapedBlockID'
+                               AND " . $db->generateSQLINStatement( $itemArray, 'object_id', false, true, 'int' ) );
             }
         }
     }
@@ -402,7 +405,7 @@ foreach ( $zones as $zone )
     {
         $validNodes = $db->arrayQuery( "SELECT *
                                         FROM $poolTMPTable, ezcontentobject_tree
-                                        WHERE $poolTMPTable.block_id='" . $block->attribute('id') . "'
+                                        WHERE $poolTMPTable.block_id='" . $db->escapeString( $block->attribute('id') ) . "'
                                           AND $poolTMPTable.ts_visible>0
                                           AND $poolTMPTable.ts_hidden=0
                                           AND ezcontentobject_tree.node_id = $poolTMPTable.node_id

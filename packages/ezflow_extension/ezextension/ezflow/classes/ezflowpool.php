@@ -28,6 +28,23 @@
 class eZFlowPool
 {
     /**
+     * The form of a block id: the md5 hash ezflow writes when it creates a block
+     */
+    const BLOCK_ID_PATTERN = '/^[a-f0-9]{32}\z/';
+
+    /**
+     * Whether $blockID has the form of a block id. Anything else, an array or a string with a quote
+     * for instance, is no block id and must never reach a query.
+     *
+     * @param mixed $blockID
+     * @return bool
+     */
+    public static function isValidBlockID( $blockID )
+    {
+        return is_string( $blockID ) && preg_match( self::BLOCK_ID_PATTERN, $blockID ) === 1;
+    }
+
+    /**
      * Return waiting items for block with given $blockID
      * 
      * @static
@@ -36,10 +53,14 @@ class eZFlowPool
      */
     static function waitingItems( $blockID )
     {
+        if ( !self::isValidBlockID( $blockID ) )
+            return array();
+
         $db = eZDB::instance();
+        $escapedBlockID = $db->escapeString( $blockID );
         $queue = $db->arrayQuery( "SELECT *
                                    FROM ezm_pool
-                                   WHERE block_id='$blockID'
+                                   WHERE block_id='$escapedBlockID'
                                      AND ts_visible=0
                                      AND ts_hidden=0
                                    ORDER BY ts_publication ASC, priority ASC" );
@@ -55,10 +76,14 @@ class eZFlowPool
      */
     static function validItems( $blockID )
     {
+        if ( !self::isValidBlockID( $blockID ) )
+            return array();
+
         $db = eZDB::instance();
+        $escapedBlockID = $db->escapeString( $blockID );
         $valid = $db->arrayQuery( "SELECT *
                                    FROM ezm_pool
-                                   WHERE block_id='$blockID'
+                                   WHERE block_id='$escapedBlockID'
                                      AND ts_visible>0
                                      AND ts_hidden=0
                                    ORDER BY priority DESC" );
@@ -75,6 +100,9 @@ class eZFlowPool
      */
     static function validNodes( $blockID, $asObject = true )
     {
+        if ( !self::isValidBlockID( $blockID ) )
+            return array();
+
         if ( isset( $GLOBALS['eZFlowPool'] ) === false )
             $GLOBALS['eZFlowPool'] = array();
 
@@ -89,9 +117,10 @@ class eZFlowPool
         }
 
         $db = eZDB::instance();
+        $escapedBlockID = $db->escapeString( $blockID );
         $validNodes = $db->arrayQuery( "SELECT ezm_pool.node_id
                                         FROM ezm_pool, ezcontentobject_tree, ezcontentobject
-                                        WHERE ezm_pool.block_id='$blockID'
+                                        WHERE ezm_pool.block_id='$escapedBlockID'
                                           AND ezm_pool.ts_visible>0
                                           AND ezm_pool.ts_hidden=0
                                           AND ezcontentobject_tree.node_id = ezm_pool.node_id
@@ -130,10 +159,14 @@ class eZFlowPool
      */
     static function archivedItems( $blockID )
     {
+        if ( !self::isValidBlockID( $blockID ) )
+            return array();
+
         $db = eZDB::instance();
+        $escapedBlockID = $db->escapeString( $blockID );
         $archived = $db->arrayQuery( "SELECT *
                                       FROM ezm_pool
-                                      WHERE block_id='$blockID'
+                                      WHERE block_id='$escapedBlockID'
                                         AND ts_hidden>0
                                       ORDER BY ts_hidden ASC" );
         return $archived;

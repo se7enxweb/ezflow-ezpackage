@@ -34,6 +34,8 @@ $blockID = $Params['BlockID'];
 $output = $Params['Output'];
 
 $block = eZPageBlock::fetch( $blockID );
+if ( !$block instanceof eZPageBlock )
+    return $module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
 
 $tpl = eZTemplate::factory();
 

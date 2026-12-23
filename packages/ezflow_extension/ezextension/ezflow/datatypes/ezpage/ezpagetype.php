@@ -1010,43 +1010,45 @@ class eZPageType extends eZDataType
 
                         foreach ( $zone->attribute( 'blocks' ) as $block )
                         {
-                            $blockID = $block->attribute( 'id' );
-                            $fetchParams = $block->attribute( 'fetch_params' );
+                            // Every value below is used in the SQL text: escaped, or cast to int
+                            $rawBlockID = $block->attribute( 'id' );
+                            $escapedBlockID = $db->escapeString( $rawBlockID );
+                            $fetchParams = $db->escapeString( (string)$block->attribute( 'fetch_params' ) );
                             $escapedBlockName = $db->escapeString( $block->attribute( 'name' ) );
 
                             switch ( $block->attribute( 'action' ) )
                             {
                                 case 'remove':
-                                    $db->query( "UPDATE ezm_block SET is_removed='1' WHERE id='" . $blockID . "'" );
+                                    $db->query( "UPDATE ezm_block SET is_removed='1' WHERE id='" . $escapedBlockID . "'" );
                                     break;
 
                                 case 'add':
-                                    $blockCount = $db->arrayQuery( "SELECT COUNT( id ) as count FROM ezm_block WHERE id='" . $blockID ."'" );
+                                    $blockCount = $db->arrayQuery( "SELECT COUNT( id ) as count FROM ezm_block WHERE id='" . $escapedBlockID ."'" );
 
                                     if ( $blockCount[0]['count'] == 0 )
                                     {
                                         $rotationType = 0;
                                         $rotationInterval = 0;
-                                        $overflowID = null;
+                                        $escapedOverflowID = null;
 
                                         if ( $block->hasAttribute( 'rotation' ) )
                                         {
                                             $rotation = $block->attribute( 'rotation' );
 
-                                            $rotationType = $rotation['type'];
-                                            $rotationInterval = $rotation['interval'];
+                                            $rotationType = (int)$rotation['type'];
+                                            $rotationInterval = (int)$rotation['interval'];
                                         }
 
 
                                         if ( $block->hasAttribute( 'overflow_id' ) )
-                                        $overflowID = $block->attribute( 'overflow_id' );
+                                            $escapedOverflowID = $db->escapeString( (string)$block->attribute( 'overflow_id' ) );
 
                                         $db->query( "INSERT INTO ezm_block ( id, zone_id, name, node_id, overflow_id, block_type, fetch_params, rotation_type, rotation_interval )
-                                                                    VALUES ( '" . $blockID . "',
-                                                                             '" . $block->attribute( 'zone_id' ) . "',
+                                                                    VALUES ( '" . $escapedBlockID . "',
+                                                                             '" . $db->escapeString( (string)$block->attribute( 'zone_id' ) ) . "',
                                                                              '" . $escapedBlockName . "',
-                                                                             '" . $nodeID . "',
-                                                                             '" . $overflowID . "',
+                                                                             '" . (int)$nodeID . "',
+                                                                             '" . $escapedOverflowID . "',
                                                                              '" . $db->escapeString( $block->attribute( 'type' ) ) . "',
                                                                              '" . $fetchParams . "',
                                                                              '" . $rotationType . "',
@@ -1057,18 +1059,18 @@ class eZPageType extends eZDataType
                                 default:
                                     $rotationType = 0;
                                     $rotationInterval = 0;
-                                    $overflowID = null;
+                                    $escapedOverflowID = null;
 
                                     if ( $block->hasAttribute( 'rotation' ) )
                                     {
                                         $rotation = $block->attribute( 'rotation' );
 
-                                        $rotationType = $rotation['type'];
-                                        $rotationInterval = $rotation['interval'];
+                                        $rotationType = (int)$rotation['type'];
+                                        $rotationInterval = (int)$rotation['interval'];
                                     }
 
                                     if ( $block->hasAttribute( 'overflow_id' ) )
-                                        $overflowID = $block->attribute( 'overflow_id' );
+                                        $escapedOverflowID = $db->escapeString( (string)$block->attribute( 'overflow_id' ) );
 
                                     // Fixes http://jira.ez.no/browse/EZP-23124 where ezm_block.node_id might be = 0
                                     // due to the way staging handles ezflow
@@ -1076,12 +1078,12 @@ class eZPageType extends eZDataType
                                     $blockNodeId = $block->attribute( 'node_id' ) ?: $mainNode->attribute( 'node_id' );
 
                                     $db->query( "UPDATE ezm_block SET name='" . $escapedBlockName . "',
-                                                                      overflow_id='" . $overflowID . "',
+                                                                      overflow_id='" . $escapedOverflowID . "',
                                                                       fetch_params='" . $fetchParams . "',
                                                                       rotation_type='" . $rotationType . "',
                                                                       rotation_interval='" . $rotationInterval ."',
-                                                                      node_id='" . $blockNodeId. "'
-                                                            WHERE id='" . $blockID . "'" );
+                                                                      node_id='" . (int)$blockNodeId . "'
+                                                            WHERE id='" . $escapedBlockID . "'" );
                                     break;
                             }
 
@@ -1094,13 +1096,13 @@ class eZPageType extends eZDataType
                                         case 'remove':
 
                                             $db->query( "DELETE FROM ezm_pool
-                                                            WHERE object_id='" . $item->attribute( 'object_id' ) . "'
-                                                            AND block_id='" . $blockID . "'" );
+                                                            WHERE object_id='" . (int)$item->attribute( 'object_id' ) . "'
+                                                            AND block_id='" . $escapedBlockID . "'" );
                                             break;
 
                                         case 'add':
                                             $newItems[] =  array(
-                                                'blockID' => $blockID,
+                                                'blockID' => $rawBlockID,
                                                 'objectID' => $item->attribute( 'object_id' ),
                                                 'nodeID' => $item->attribute( 'node_id' ),
                                                 'priority' => $item->attribute( 'priority' ),
@@ -1146,7 +1148,7 @@ class eZPageType extends eZDataType
                                                     . join( ", ", $updateQuery )
                                                     . " WHERE object_id="
                                                     . (int)$item->attribute( 'object_id' )
-                                                    . " AND block_id='" . $blockID ."'"
+                                                    . " AND block_id='" . $escapedBlockID ."'"
                                                 );
                                             }
                                             break;
