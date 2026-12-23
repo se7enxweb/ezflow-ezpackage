@@ -23,7 +23,38 @@ class eZFlowServerCallFunctions
     }
 
     /**
+     * The most items one getValidItems call returns
+     */
+    const MAX_LIMIT = 50;
+
+    /**
+     * The block id, offset and limit of a getValidItems request, checked: the block id must have the form of a
+     * block id (eZFlowPool::isValidBlockID()), offset and limit are integers within bounds.
+     *
+     * @param mixed $blockID
+     * @param mixed $offset
+     * @param mixed $limit
+     * @return array|false array( block_id, offset, limit ), or false when the block id is no block id
+     */
+    public static function validItemsRequest( $blockID, $offset, $limit )
+    {
+        if ( !eZFlowPool::isValidBlockID( $blockID ) )
+            return false;
+
+        $offset = is_scalar( $offset ) && is_numeric( $offset ) ? (int)$offset : 0;
+        $limit = is_scalar( $limit ) && is_numeric( $limit ) ? (int)$limit : self::MAX_LIMIT;
+
+        return array(
+            'block_id' => $blockID,
+            'offset' => max( 0, min( $offset, 10000 ) ),
+            'limit' => max( 1, min( $limit, self::MAX_LIMIT ) ),
+        );
+    }
+
+    /**
      * Returns block item XHTML
+     *
+     * Only for a block that exists, is not removed, and sits on a node the current user may read.
      *
      * @param mixed $args
      * @return array
@@ -31,13 +62,33 @@ class eZFlowServerCallFunctions
     public static function getValidItems( $args )
     {
         $http = eZHTTPTool::instance();
+
+        $request = self::validItemsRequest(
+            $http->postVariable( 'block_id', null ),
+            $http->postVariable( 'offset', 0 ),
+            $http->postVariable( 'limit', self::MAX_LIMIT )
+        );
+        if ( $request === false )
+            return array();
+
+        $blockID = $request['block_id'];
+        $offset = $request['offset'];
+        $limit = $request['limit'];
+
+        // The block must exist, and its node must be readable by the current user
+        $db = eZDB::instance();
+        $rows = $db->arrayQuery(
+            "SELECT node_id FROM ezm_block WHERE id='" . $db->escapeString( $blockID ) . "' AND ( is_removed IS NULL OR is_removed=0 )",
+            array( 'limit' => 1 )
+        );
+        if ( empty( $rows ) )
+            return array();
+        $blockNode = eZContentObjectTreeNode::fetch( (int)$rows[0]['node_id'] );
+        if ( !$blockNode instanceof eZContentObjectTreeNode || !$blockNode->canRead() )
+            return array();
+
         $tpl = eZTemplate::factory();
-
         $result = array();
-
-        $blockID = $http->postVariable('block_id');
-        $offset = $http->postVariable('offset');
-        $limit = $http->postVariable('limit');
 
         $validNodes = eZFlowPool::validNodes( $blockID );
         $counter = 0;
@@ -57,7 +108,7 @@ class eZFlowServerCallFunctions
 
             $result[] = $content;
 
-            if ( $counter === $limit )
+            if ( count( $result ) >= $limit )
                 break;
         }
 

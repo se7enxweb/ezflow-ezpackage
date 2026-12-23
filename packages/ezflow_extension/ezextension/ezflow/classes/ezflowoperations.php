@@ -61,12 +61,13 @@ class eZFlowOperations
         {
             $publishedBeforeOrAt = time();
         }
+        $publishedBeforeOrAt = (int)$publishedBeforeOrAt;
 
         if ( !$blockINI->hasVariable( $block['block_type'], 'FetchClass' ) )
         {
             // Pure manual block, nothing is going to be fetched, but we need to update last_update as it is used for rotations
             if ( $block['rotation_type'] != self::ROTATION_NONE )
-                $db->query( "UPDATE ezm_block SET last_update=$publishedBeforeOrAt WHERE id='" . $block['id'] . "'" );
+                $db->query( "UPDATE ezm_block SET last_update=$publishedBeforeOrAt WHERE id='" . $db->escapeString( $block['id'] ) . "'" );
             return 0;
         }
 
@@ -113,7 +114,7 @@ class eZFlowOperations
 
         $itemsToRemove = 0;
         if ( isset( $parameters['Limit'] ) ) {
-            $count = $db->arrayQuery( "SELECT count(*) as count FROM ezm_pool WHERE block_id='".$block['id']."'" );
+            $count = $db->arrayQuery( "SELECT count(*) as count FROM ezm_pool WHERE block_id='" . $db->escapeString( $block['id'] ) . "'" );
             $itemsToRemove = (int)$count[0]['count'] + count($newItems) - (int)$parameters['Limit'];
         }
 
@@ -143,7 +144,7 @@ class eZFlowOperations
             if ( !empty( $newItems ) )
                 eZFlowPool::insertItems( $newItems );
 
-            $db->query( "UPDATE ezm_block SET last_update=$publishedBeforeOrAt WHERE id='" . $block['id'] . "'" );
+            $db->query( "UPDATE ezm_block SET last_update=$publishedBeforeOrAt WHERE id='" . $db->escapeString( $block['id'] ) . "'" );
             $db->commit();
         }
 
@@ -177,12 +178,12 @@ class eZFlowOperations
                          WHERE is_removed=1" );
         foreach ( $res as $row )
         {
-            $blockID = $row['id'];
+            $escapedBlockID = $db->escapeString( $row['id'] );
             $db->begin();
             $db->query( "DELETE FROM ezm_pool
-                 WHERE block_id='$blockID'" );
+                 WHERE block_id='$escapedBlockID'" );
             $db->query( "DELETE FROM ezm_block
-                 WHERE id='$blockID'" );
+                 WHERE id='$escapedBlockID'" );
             $db->commit();
         }
 
@@ -199,6 +200,7 @@ class eZFlowOperations
 
         foreach ( $nodeArray as $nodeID )
         {
+            $nodeID = (int)$nodeID;
             // a safety margin
             $delay = intval( eZINI::instance( 'ezflow.ini' )->variable( 'SafetyDelay', 'DelayInSeconds' ) );
 
@@ -318,12 +320,15 @@ class eZFlowOperations
                 // Fetch new objects and add them to the queue of the current block
                 eZFlowOperations::updateBlockPoolByBlockID( $block, $time );
 
+                // The block id is used in the SQL text below: always escaped
+                $escapedBlockID = $db->escapeString( $blockID );
+
                 $db->begin();
 
                 // We need to find out if there are any items to move from the queue
                 $movingFromQueue = $db->arrayQuery( "SELECT object_id
                                              FROM ezm_pool
-                                             WHERE block_id='$blockID'
+                                             WHERE block_id='$escapedBlockID'
                                                AND ts_visible=0
                                                AND ts_hidden=0
                                                AND ts_publication<=$time
@@ -336,7 +341,7 @@ class eZFlowOperations
                     // Find out a number of items in "valid" state and the max. priority used
                     $countMaxPriorityValid = $db->arrayQuery( "SELECT count(*) AS count, max(priority) AS priority
                                                        FROM ezm_pool
-                                                       WHERE block_id='$blockID'
+                                                       WHERE block_id='$escapedBlockID'
                                                          AND ts_visible>0
                                                          AND ts_hidden=0" );
                     $countValid = $countMaxPriorityValid[0]['count'];
@@ -350,10 +355,10 @@ class eZFlowOperations
                     // Move objects waiting in queue to the "valid ones"
                     foreach ( $movingFromQueue as $itemToMove )
                     {
-                        $objectID = $itemToMove['object_id'];
+                        $objectID = (int)$itemToMove['object_id'];
                         $db->query( "UPDATE ezm_pool
                              SET ts_visible=$time, priority=$priority
-                             WHERE block_id='$blockID'
+                             WHERE block_id='$escapedBlockID'
                                AND object_id=$objectID" );
                         $priority++;
                     }
@@ -372,10 +377,10 @@ class eZFlowOperations
                     $countToRemove = $countValid - $numberOfValidItems;
                     if ( $countToRemove > 0 )
                     {
-                        $overflowID = $block['overflow_id'];
+                        $escapedOverflowID = $db->escapeString( (string)$block['overflow_id'] );
                         $items = $db->arrayQuery( "SELECT node_id, object_id, rotation_until
                                            FROM ezm_pool
-                                           WHERE block_id='$blockID'
+                                           WHERE block_id='$escapedBlockID'
                                              AND ts_visible>0
                                              AND ts_hidden=0
                                            ORDER BY priority ASC", array( 'limit' => $countToRemove ) );
@@ -386,7 +391,7 @@ class eZFlowOperations
                             $priority = 0;
                             foreach( $items as $item )
                             {
-                                $objectID = $item['object_id'];
+                                $objectID = (int)$item['object_id'];
                                 if ( $block['rotation_type'] != self::ROTATION_NONE &&
                                 ( $item['rotation_until'] > $time ||
                                 $item['rotation_until'] == 0 ) )
@@ -408,7 +413,7 @@ class eZFlowOperations
                                          SET ts_visible=0,
                                              ts_publication=-$time,
                                              priority=$priority
-                                         WHERE block_id='$blockID'
+                                         WHERE block_id='$escapedBlockID'
                                            AND object_id=$objectID" );
 
                                 }
@@ -420,45 +425,45 @@ class eZFlowOperations
 
                             if ( $itemArray )
                             {
-                                if ( $overflowID )
+                                if ( $escapedOverflowID )
                                 {
                                     // Put $itemArray items into pool of different block
                                     $priority = 0;
                                     foreach( $items as $item )
                                     {
-                                        $itemObjectID = $item['object_id'];
-                                        $itemNodeID = $item['node_id'];
+                                        $itemObjectID = (int)$item['object_id'];
+                                        $itemNodeID = (int)$item['node_id'];
                                         // Check if the object_id is not already in the new block
                                         $duplicityCheck = $db->arrayQuery( "SELECT object_id
                                                                     FROM ezm_pool
-                                                                    WHERE block_id='$overflowID'
+                                                                    WHERE block_id='$escapedOverflowID'
                                                                       AND object_id=$itemObjectID", array( 'limit' => 1 ) );
                                         if ( $duplicityCheck )
                                         {
-                                            eZDebug::writeNotice( "Object $itemObjectID is already available in the block $overflowID.", __METHOD__ );
+                                            eZDebug::writeNotice( "Object $itemObjectID is already available in the block $escapedOverflowID.", __METHOD__ );
                                         }
                                         else
                                         {
                                             $db->query( "INSERT INTO ezm_pool(block_id,object_id,node_id,ts_publication,priority)
-                                                 VALUES ('$overflowID',$itemObjectID,$itemNodeID,$time,$priority)" );
+                                                 VALUES ('$escapedOverflowID',$itemObjectID,$itemNodeID,$time,$priority)" );
                                             $priority++;
                                         }
                                     }
 
                                     $db->query( "UPDATE ezm_pool
                                          SET ts_hidden=$time,
-                                             moved_to='$overflowID',
+                                             moved_to='$escapedOverflowID',
                                              priority=0
-                                         WHERE block_id='$blockID'
-                                           AND " . $db->generateSQLINStatement( $itemArray, 'object_id' ) );
+                                         WHERE block_id='$escapedBlockID'
+                                           AND " . $db->generateSQLINStatement( $itemArray, 'object_id', false, true, 'int' ) );
                                 }
                                 else
                                 {
                                     $db->query( "UPDATE ezm_pool
                                          SET ts_hidden=$time,
                                              priority=0
-                                         WHERE block_id='$blockID'
-                                           AND " . $db->generateSQLINStatement( $itemArray, 'object_id' ) );
+                                         WHERE block_id='$escapedBlockID'
+                                           AND " . $db->generateSQLINStatement( $itemArray, 'object_id', false, true, 'int' ) );
                                 }
                             }
                         }
@@ -467,7 +472,7 @@ class eZFlowOperations
                     // Cleanup in archived items
                     $countArchived = $db->arrayQuery( "SELECT count(*) AS count
                                                FROM ezm_pool
-                                               WHERE block_id='$blockID'
+                                               WHERE block_id='$escapedBlockID'
                                                  AND ts_hidden>0" );
                     $countArchived = $countArchived[0]['count'];
 
@@ -485,7 +490,7 @@ class eZFlowOperations
                     {
                         $items = $db->arrayQuery( "SELECT object_id
                                            FROM ezm_pool
-                                           WHERE block_id='$blockID'
+                                           WHERE block_id='$escapedBlockID'
                                              AND ts_hidden>0
                                            ORDER BY ts_hidden ASC", array( 'limit' => $countToRemove ) );
 
@@ -494,11 +499,11 @@ class eZFlowOperations
                             $itemArray = array();
                             foreach( $items as $item )
                             {
-                                $itemArray[] = $item['object_id'];
+                                $itemArray[] = (int)$item['object_id'];
                             }
                             $db->query( "DELETE FROM ezm_pool
-                                 WHERE block_id='$blockID'
-                                   AND " . $db->generateSQLINStatement( $itemArray, 'object_id' ) );
+                                 WHERE block_id='$escapedBlockID'
+                                   AND " . $db->generateSQLINStatement( $itemArray, 'object_id', false, true, 'int' ) );
                         }
                     }
                 }
@@ -548,9 +553,9 @@ class eZFlowOperations
 
             foreach( $items as $item )
             {
-                $rows = $db->arrayQuery( 'SELECT node_id FROM ezcontentobject_tree WHERE node_id = ' . $item['node_id'] );
+                $rows = $db->arrayQuery( 'SELECT node_id FROM ezcontentobject_tree WHERE node_id = ' . (int)$item['node_id'] );
                 if ( empty( $rows ) )
-                    $itemArray[] = $item['node_id'];
+                    $itemArray[] = (int)$item['node_id'];
             }
 
             $offset += $limit;
@@ -561,7 +566,7 @@ class eZFlowOperations
         if ( $itemArrayCount > 0 )
         {
             $db->begin();
-            $db->query( 'DELETE FROM ezm_pool WHERE ' . $db->generateSQLINStatement( $itemArray, 'node_id' ) );
+            $db->query( 'DELETE FROM ezm_pool WHERE ' . $db->generateSQLINStatement( $itemArray, 'node_id', false, true, 'int' ) );
             $db->commit();
         }
 

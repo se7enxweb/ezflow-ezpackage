@@ -1,0 +1,11 @@
+Changes from 6.1.20 to 6.1.21 (2026-12-23)
+
+- Fixed: The pool queries (waiting, valid, archived items and valid nodes) accept only a block id of the form ezflow writes (32 hexadecimal characters) and escape it.
+- Fixed: Every other query of ezflow escapes the block, zone and overflow ids it uses and casts object ids, node ids, timestamps and priorities to integers: the update cronjob, the timeline preview, the block view and the page datatype's store.
+- Fixed: The ezflow server calls need the ezjscore/call policy with the function list "ezflow" (Functions[]=ezflow); getvaliditems checks the block id, bounds offset and limit, and answers only for a block whose node the current user may read.
+- Fixed: The block view answers 404 for a block id that does not exist instead of an error.
+- Added: Tests of the block id check, the request bounds and the escaping, run in CI.
+
+Upgrading: composer update, clear the caches. Administrators keep every server call. Give the role of your editors
+the policy ezjscore / call with the limitation FunctionList "ezflow" so the page editor can store the block order
+at once. Give it to the anonymous role only if a public page uses the gallery carousel or the online users block.

@@ -22,6 +22,7 @@
         "se7enxweb/ezstarrating": "~6.0.16"
     },
     "extra": {
+        "exponential": { "status": "deprecated", "replaced-by": "se7enxweb/explayouts" },
         "exponential-extension-name": "ezflow",
         "ezpublish-legacy-extension-name": "ezflow"
     }
